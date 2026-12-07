@@ -3,7 +3,7 @@
 
 # Pinned: untagged means :latest, which Dependabot cannot track and which makes
 # the release build depend on whatever alpine happened to publish that day.
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 ARG TARGETPLATFORM
 
 WORKDIR /
