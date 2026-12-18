@@ -101,7 +101,8 @@ needs a node runtime with user namespace support, and the
 Without the gate the apiserver drops `hostUsers` and jobs run in the host user
 namespace with no error. Kubernetes also refuses `hostUsers: false` on a pod
 with `hostNetwork`, `hostPID` or `hostIPC` (a `pod_spec` patch can set them),
-unless the `UserNamespacesHostNetworkSupport` gate allows `hostNetwork`.
+unless the cluster enables the `UserNamespacesHostNetworkSupport` feature gate,
+which allows `hostNetwork`.
 Setting `proc_mount: Unmasked` on any container security context makes
 gitlab-runner set it to `false` on its own, since Kubernetes refuses an
 unmasked `/proc` otherwise. Leave
