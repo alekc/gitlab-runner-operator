@@ -393,6 +393,11 @@ func (in *KubernetesConfig) DeepCopyInto(out *KubernetesConfig) {
 		*out = new(bool)
 		**out = **in
 	}
+	if in.HostUsers != nil {
+		in, out := &in.HostUsers, &out.HostUsers
+		*out = new(bool)
+		**out = **in
+	}
 	if in.RequestRetryLimit != nil {
 		in, out := &in.RequestRetryLimit, &out.RequestRetryLimit
 		*out = new(int)

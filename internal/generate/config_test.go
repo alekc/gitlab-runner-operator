@@ -131,6 +131,9 @@ func TestSingleRunnerConfig_ExposedExecutorKeys(t *testing.T) {
 				AllowedGroups:                     []string{"2000"},
 				AutomountServiceAccountToken:      &truthy,
 				EnableServiceLinks:                &falsy,
+				HostUsers:                         &falsy,
+				HostUsersOverwriteAllowed:         true,
+				ImagePullSecretsReadableByJobs:    true,
 				PodDisruptionBudget:               &truthy,
 				PrintPodWarningEvents:             &truthy,
 				UseServiceAccountImagePullSecrets: true,
@@ -186,6 +189,9 @@ func TestSingleRunnerConfig_ExposedExecutorKeys(t *testing.T) {
 		`allowed_groups = ["2000"]`,
 		`automount_service_account_token = true`,
 		`enable_service_links = false`,
+		`host_users = false`,
+		`host_users_overwrite_allowed = true`,
+		`image_pull_secrets_readable_by_jobs = true`,
 		`pod_disruption_budget = true`,
 		`print_pod_warning_events = true`,
 		`use_service_account_image_pull_secrets = true`,
@@ -215,6 +221,37 @@ func TestSingleRunnerConfig_ExposedExecutorKeys(t *testing.T) {
 	} {
 		if !strings.Contains(cfg, want) {
 			t.Errorf("missing %q in rendered config:\n%s", want, cfg)
+		}
+	}
+}
+
+// Keys added with a runner bump must not render when unset: a new line in
+// config.toml changes the config hash and rolls every existing manager pod.
+func TestConfig_UnsetBumpKeysDoNotRender(t *testing.T) {
+	r := &v1beta2.Runner{
+		ObjectMeta: metav1.ObjectMeta{Name: "r1", Namespace: "ns"},
+		Spec:       v1beta2.RunnerSpec{GitlabInstanceURL: "https://gitlab.example.com"},
+	}
+	single, _, err := SingleRunnerConfig(r, map[string]string{"r1": "glrt-token"}, nil)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	mr := &v1beta2.MultiRunner{
+		ObjectMeta: metav1.ObjectMeta{Name: "m1", Namespace: "ns"},
+		Spec: v1beta2.MultiRunnerSpec{
+			GitlabInstanceURL: "https://gitlab.example.com",
+			Entries:           []v1beta2.MultiRunnerEntry{{Name: "e1"}},
+		},
+	}
+	multi, _, err := MultiRunnerConfig(mr, map[string]string{"e1": "glrt-token"}, nil)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	for _, cfg := range []string{single, multi} {
+		for _, key := range []string{"host_users", "image_pull_secrets_readable_by_jobs"} {
+			if strings.Contains(cfg, key) {
+				t.Errorf("unset %s rendered:\n%s", key, cfg)
+			}
 		}
 	}
 }

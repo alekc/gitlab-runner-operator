@@ -1046,12 +1046,28 @@ spec:
                             - ip
                             type: object
                           type: array
+                        host_users:
+                          description: |-
+                            Sets hostUsers on build pods. Unset keeps the cluster default; false runs
+                            them in their own user namespace. An Unmasked proc_mount forces false.
+                          type: boolean
+                        host_users_overwrite_allowed:
+                          description: |-
+                            Lets a job override host_users with the KUBERNETES_HOST_USERS variable,
+                            which can turn the user namespace isolation off again.
+                          type: boolean
                         image:
                           type: string
                         image_pull_secrets:
                           items:
                             type: string
                           type: array
+                        image_pull_secrets_readable_by_jobs:
+                          description: |-
+                            Mounts image_pull_secrets and the runner host's Docker credentials into the
+                            helper container for FF_KUBERNETES_HEALTH_CHECK_INSPECT_IMAGES. Job hooks
+                            run there and can read them.
+                          type: boolean
                         init_permissions_container_security_context:
                           properties:
                             allow_privilege_escalation:

@@ -94,6 +94,14 @@ and on this operator there is no distributed cache at all yet
 `BUILDKITD_FLAGS=--oci-worker-no-process-sandbox`. It is faster than kaniko for
 multi-stage builds and its cache export is more flexible.
 
+**User namespaces.** `executor_config.host_users: false` runs build pods in
+their own user namespace, so root inside the job is not root on the node. It
+needs a node runtime with user namespace support. Setting `proc_mount: Unmasked`
+on any container security context makes gitlab-runner set it to `false` on its
+own, since Kubernetes refuses an unmasked `/proc` otherwise. Leave
+`host_users_overwrite_allowed` off unless jobs are trusted: it lets a job turn
+the isolation off again with `KUBERNETES_HOST_USERS`.
+
 ## Related
 
 - [Docker-in-Docker](docker-in-docker.md), the privileged alternative
