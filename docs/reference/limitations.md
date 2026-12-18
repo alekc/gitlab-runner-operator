@@ -84,10 +84,11 @@ the placement fields because they give it more to compare:
   The same holds for build pods: `executor_config.host_users: false` is dropped
   where the `UserNamespacesSupport` gate is off (the default below 1.33), so the
   jobs run without user namespace isolation.
-- **A `runner_image` older than the field is silently ignored.** gitlab-runner
-  drops config keys it does not know, so `host_users`,
-  `host_users_overwrite_allowed` and `image_pull_secrets_readable_by_jobs` do
-  nothing on a runner older than v19.6.0. See [Upgrading](../install.md#upgrading).
+
+**Fields newer than `runner_image` are silently ignored.** gitlab-runner drops
+config keys it does not know, so `host_users`, `host_users_overwrite_allowed`
+and `image_pull_secrets_readable_by_jobs` do nothing on a runner older than
+v19.6.0. See [Upgrading](../install.md#upgrading).
 
 ## Concurrency settings
 
