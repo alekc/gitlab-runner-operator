@@ -303,7 +303,7 @@ _Appears in:_
 | `enable_service_links` _boolean_ | Sets enableServiceLinks on build pods. Unset keeps the Kubernetes default<br />(true); false keeps per-Service environment variables out of jobs. |  |  |
 | `host_users` _boolean_ | Sets hostUsers on build pods. Unset keeps the cluster default; false runs<br />them in their own user namespace. An Unmasked proc_mount forces false. |  |  |
 | `host_users_overwrite_allowed` _boolean_ | Lets a job override host_users with the KUBERNETES_HOST_USERS variable,<br />which can turn the user namespace isolation off again. |  |  |
-| `image_pull_secrets_readable_by_jobs` _boolean_ | Mounts image_pull_secrets and the runner host's Docker credentials into the<br />helper container for FF_KUBERNETES_HEALTH_CHECK_INSPECT_IMAGES. Job hooks<br />can read them. With use_service_account_image_pull_secrets, none mount. |  |  |
+| `image_pull_secrets_readable_by_jobs` _boolean_ | Mounts image_pull_secrets and the runner host's Docker credentials into the<br />helper container for FF_KUBERNETES_HEALTH_CHECK_INSPECT_IMAGES. Job hooks<br />can read them. use_service_account_image_pull_secrets drops the former. |  |  |
 | `cleanup_resources_timeout` _string_ | A Go duration string such as 5m. The runner's toml decoder parses it into<br />time.Duration, so no bespoke CRD type is needed. |  | MaxLength: 32 <br />Pattern: `^\+?(0\|(([0-9]+(\.[0-9]*)?\|\.[0-9]+)(ns\|us\|µs\|μs\|ms\|s\|m\|h))+)$` <br /> |
 | `retry_limit` _integer_ |  |  |  |
 | `retry_limits` _object (keys:string, values:integer)_ |  |  |  |

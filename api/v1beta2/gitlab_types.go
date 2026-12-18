@@ -142,7 +142,7 @@ type KubernetesConfig struct {
 	HostUsersOverwriteAllowed bool `toml:"host_users_overwrite_allowed,omitempty" json:"host_users_overwrite_allowed,omitempty"`
 	// Mounts image_pull_secrets and the runner host's Docker credentials into the
 	// helper container for FF_KUBERNETES_HEALTH_CHECK_INSPECT_IMAGES. Job hooks
-	// can read them. With use_service_account_image_pull_secrets, none mount.
+	// can read them. use_service_account_image_pull_secrets drops the former.
 	ImagePullSecretsReadableByJobs bool `toml:"image_pull_secrets_readable_by_jobs,omitempty" json:"image_pull_secrets_readable_by_jobs,omitempty"`
 	// A Go duration string such as 5m. The runner's toml decoder parses it into
 	// time.Duration, so no bespoke CRD type is needed.
