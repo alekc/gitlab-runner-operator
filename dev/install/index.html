@@ -1484,6 +1484,24 @@ Deleting a <code>Runner</code> or <code>MultiRunner</code> now waits for
 its running jobs before removing it from GitLab, so a delete can take as long
 as the longest job. See <a href="../guides/draining/">draining the runner manager</a>.</p>
 </div>
+<div class="admonition warning">
+<p class="admonition-title">The default runner image moves to gitlab-runner v19.7.0</p>
+<p>Every runner without <code>runner_image</code> rolls its manager once onto the new
+image. Two upstream changes come with it:</p>
+<ul>
+<li>The <code>alpine3.21</code> helper image flavor is no longer published, so a runner
+  with <code>helper_image_flavor: alpine3.21</code> and no <code>helper_image</code> gets
+  <code>ImagePullBackOff</code> on its next job. Switch to <code>alpine-latest</code> before
+  upgrading, or pin <code>runner_image</code> to the latest v19.6 patch, which still
+  ships it (<code>gitlab/gitlab-runner:alpine-v19.6.3</code> at the time of writing).</li>
+<li>A container with <code>proc_mount: Unmasked</code> now makes gitlab-runner set
+  <code>hostUsers: false</code> on the build pod, so those jobs need nodes with user
+  namespace support. See <a href="../guides/rootless-builds/">rootless image builds</a>.</li>
+</ul>
+<p><code>host_users</code>, <code>host_users_overwrite_allowed</code> and
+<code>image_pull_secrets_readable_by_jobs</code> need gitlab-runner v19.6.0 or later.
+An older <code>runner_image</code> ignores them without an error.</p>
+</div>
 <h2 id="kustomize">Kustomize<a class="headerlink" href="#kustomize" title="Permanent link">&para;</a></h2>
 <p>From a checkout of the repo:</p>
 <div class="highlight"><pre><span></span><code>make<span class="w"> </span>install<span class="w">                      </span><span class="c1"># CRDs only</span>

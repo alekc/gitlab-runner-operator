@@ -1496,8 +1496,15 @@ the placement fields because they give it more to compare:</p>
   operator supports, so a gated or unknown field (<code>runner_resources.claims</code>
   without <code>DynamicResourceAllocation</code>, <code>appArmorProfile</code> below 1.30,
   <code>matchLabelKeys</code> below 1.31) is dropped by the apiserver with a warning rather
-  than an error. The runner still becomes ready; the field just does nothing.</li>
+  than an error. The runner still becomes ready; the field just does nothing.
+  The same holds for build pods: <code>executor_config.host_users: false</code> is dropped
+  where the <code>UserNamespacesSupport</code> gate is off (the default below 1.33), so the
+  jobs run without user namespace isolation.</li>
 </ul>
+<p><strong>Fields newer than <code>runner_image</code> are silently ignored.</strong> gitlab-runner drops
+config keys it does not know, so <code>host_users</code>, <code>host_users_overwrite_allowed</code>
+and <code>image_pull_secrets_readable_by_jobs</code> do nothing on a runner older than
+v19.6.0. See <a href="../../install/#upgrading">Upgrading</a>.</p>
 <h2 id="concurrency-settings">Concurrency settings<a class="headerlink" href="#concurrency-settings" title="Permanent link">&para;</a></h2>
 <p><code>limit</code> and <code>request_concurrency</code> are settable per runner and per <code>MultiRunner</code>
 entry. Neither is defaulted by the operator: unset, the key is omitted and

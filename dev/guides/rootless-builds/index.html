@@ -1366,6 +1366,20 @@ and on this operator there is no distributed cache at all yet
 <code>securityContext</code> tuning rather than privileged, and wants
 <code>BUILDKITD_FLAGS=--oci-worker-no-process-sandbox</code>. It is faster than kaniko for
 multi-stage builds and its cache export is more flexible.</p>
+<p><strong>User namespaces.</strong> <code>executor_config.host_users: false</code> runs build pods in
+their own user namespace, so root inside the job is not root on the node. It
+needs a node runtime with user namespace support, and the
+<code>UserNamespacesSupport</code> feature gate, on by default from Kubernetes 1.33.
+Without the gate the apiserver drops <code>hostUsers</code> and jobs run in the host user
+namespace with no error. Kubernetes also refuses <code>hostUsers: false</code> on a pod
+with <code>hostNetwork</code>, <code>hostPID</code> or <code>hostIPC</code> (a <code>pod_spec</code> patch can set them),
+unless the cluster enables the <code>UserNamespacesHostNetworkSupport</code> feature gate,
+which allows <code>hostNetwork</code>.
+Setting <code>proc_mount: Unmasked</code> on any container security context makes
+gitlab-runner set it to <code>false</code> on its own, since Kubernetes refuses an
+unmasked <code>/proc</code> otherwise. Leave
+<code>host_users_overwrite_allowed</code> off unless jobs are trusted: it lets a job turn
+the isolation off again with <code>KUBERNETES_HOST_USERS</code>.</p>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../docker-in-docker/">Docker-in-Docker</a>, the privileged alternative</li>
