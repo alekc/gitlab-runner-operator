@@ -128,10 +128,15 @@ whole schema in a `last-applied-configuration` annotation.
     - The `alpine3.21` helper image flavor is no longer published, so a runner
       with `helper_image_flavor: alpine3.21` and no `helper_image` gets
       `ImagePullBackOff` on its next job. Switch to `alpine-latest` before
-      upgrading, or pin `runner_image` to `gitlab/gitlab-runner:alpine-v19.5.3`.
+      upgrading, or pin `runner_image` to `gitlab/gitlab-runner:alpine-v19.6.3`,
+      the newest release that still ships it.
     - A container with `proc_mount: Unmasked` now makes gitlab-runner set
       `hostUsers: false` on the build pod, so those jobs need nodes with user
       namespace support. See [rootless image builds](guides/rootless-builds.md).
+
+    `host_users`, `host_users_overwrite_allowed` and
+    `image_pull_secrets_readable_by_jobs` need gitlab-runner v19.6.0 or later.
+    An older `runner_image` ignores them without an error.
 
 ## Kustomize
 
