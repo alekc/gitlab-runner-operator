@@ -69,7 +69,7 @@ type KubernetesConfig struct {
 	// interpolates it into the image tag rather than validating it, so an
 	// unrecognised value fails as an ImagePullBackOff on the build pod rather
 	// than at admission. Empty means alpine, or concrete under FF_CONCRETE.
-	HelperImageFlavor string `toml:"helper_image_flavor,omitempty" json:"helper_image_flavor,omitempty" long:"helper-image-flavor" env:"KUBERNETES_HELPER_IMAGE_FLAVOR" description:"Set helper image flavor (alpine, alpine-edge, alpine-latest, alpine3.21, concrete, ubi-fips, ubuntu), defaults to alpine"`
+	HelperImageFlavor string `toml:"helper_image_flavor,omitempty" json:"helper_image_flavor,omitempty" long:"helper-image-flavor" env:"KUBERNETES_HELPER_IMAGE_FLAVOR" description:"Set helper image flavor (alpine, alpine-edge, alpine-latest, concrete, ubi-fips, ubuntu), defaults to alpine"`
 	// PodTerminationGracePeriodSeconds is the build pod's grace period. Unset
 	// means the Kubernetes default of 30s. Before gitlab-runner v17.0.0 an
 	// unset grace period meant 0s, so a runner upgraded across that boundary
@@ -105,7 +105,7 @@ type KubernetesConfig struct {
 	ContainerLifecycle                      *KubernetesContainerLifecyle        `toml:"container_lifecycle,omitempty" json:"container_lifecycle,omitempty" description:"Actions that the management system should take in response to container lifecycle events"`
 	PriorityClassName                       string                              `toml:"priority_class_name,omitempty" json:"priority_class_name,omitempty" long:"priority_class_name" env:"KUBERNETES_PRIORITY_CLASS_NAME" description:"If set, the Kubernetes Priority Class to be set to the Pods"`
 
-	// The field set below matches gitlab-runner v19.5.3.
+	// The field set below matches gitlab-runner v19.7.0.
 	// cleanup_resources_timeout is a string because the runner's toml decoder
 	// parses a duration string into time.Duration. The kubernetes autoscaler and
 	// suspend_* keys are left out on purpose; see runner-release-watch.suppress.
@@ -134,6 +134,16 @@ type KubernetesConfig struct {
 	// Sets enableServiceLinks on build pods. Unset keeps the Kubernetes default
 	// (true); false keeps per-Service environment variables out of jobs.
 	EnableServiceLinks *bool `toml:"enable_service_links,omitempty" json:"enable_service_links,omitempty" description:"Inject service environment variables into build pods. Kubernetes defaults to true; set false to keep them out of the job environment"`
+	// Sets hostUsers on build pods. Unset keeps the cluster default; false runs
+	// them in their own user namespace. An Unmasked proc_mount forces false.
+	HostUsers *bool `toml:"host_users,omitempty" json:"host_users,omitempty"`
+	// Lets a job override host_users with the KUBERNETES_HOST_USERS variable,
+	// which can turn the user namespace isolation off again.
+	HostUsersOverwriteAllowed bool `toml:"host_users_overwrite_allowed,omitempty" json:"host_users_overwrite_allowed,omitempty"`
+	// Mounts image_pull_secrets and the runner host's Docker credentials into the
+	// helper container for FF_KUBERNETES_HEALTH_CHECK_INSPECT_IMAGES. Job hooks
+	// can read them. use_service_account_image_pull_secrets drops the former.
+	ImagePullSecretsReadableByJobs bool `toml:"image_pull_secrets_readable_by_jobs,omitempty" json:"image_pull_secrets_readable_by_jobs,omitempty"`
 	// A Go duration string such as 5m. The runner's toml decoder parses it into
 	// time.Duration, so no bespoke CRD type is needed.
 	// +kubebuilder:validation:MaxLength=32
