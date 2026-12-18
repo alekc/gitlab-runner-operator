@@ -81,6 +81,9 @@ the placement fields because they give it more to compare:
   without `DynamicResourceAllocation`, `appArmorProfile` below 1.30,
   `matchLabelKeys` below 1.31) is dropped by the apiserver with a warning rather
   than an error. The runner still becomes ready; the field just does nothing.
+  The same holds for build pods: `executor_config.host_users: false` is dropped
+  where the `UserNamespacesSupport` gate is off (the default below 1.33), so the
+  jobs run without user namespace isolation.
 
 ## Concurrency settings
 

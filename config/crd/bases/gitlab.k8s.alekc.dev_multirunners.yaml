@@ -1066,7 +1066,7 @@ spec:
                           description: |-
                             Mounts image_pull_secrets and the runner host's Docker credentials into the
                             helper container for FF_KUBERNETES_HEALTH_CHECK_INSPECT_IMAGES. Job hooks
-                            run there and can read them.
+                            can read them. With use_service_account_image_pull_secrets, none mount.
                           type: boolean
                         init_permissions_container_security_context:
                           properties:

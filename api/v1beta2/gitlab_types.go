@@ -69,7 +69,7 @@ type KubernetesConfig struct {
 	// interpolates it into the image tag rather than validating it, so an
 	// unrecognised value fails as an ImagePullBackOff on the build pod rather
 	// than at admission. Empty means alpine, or concrete under FF_CONCRETE.
-	HelperImageFlavor string `toml:"helper_image_flavor,omitempty" json:"helper_image_flavor,omitempty" long:"helper-image-flavor" env:"KUBERNETES_HELPER_IMAGE_FLAVOR" description:"Set helper image flavor (alpine, alpine-edge, alpine-latest, alpine3.21, concrete, ubi-fips, ubuntu), defaults to alpine"`
+	HelperImageFlavor string `toml:"helper_image_flavor,omitempty" json:"helper_image_flavor,omitempty" long:"helper-image-flavor" env:"KUBERNETES_HELPER_IMAGE_FLAVOR" description:"Set helper image flavor (alpine, alpine-edge, alpine-latest, concrete, ubi-fips, ubuntu), defaults to alpine"`
 	// PodTerminationGracePeriodSeconds is the build pod's grace period. Unset
 	// means the Kubernetes default of 30s. Before gitlab-runner v17.0.0 an
 	// unset grace period meant 0s, so a runner upgraded across that boundary
@@ -142,7 +142,7 @@ type KubernetesConfig struct {
 	HostUsersOverwriteAllowed bool `toml:"host_users_overwrite_allowed,omitempty" json:"host_users_overwrite_allowed,omitempty"`
 	// Mounts image_pull_secrets and the runner host's Docker credentials into the
 	// helper container for FF_KUBERNETES_HEALTH_CHECK_INSPECT_IMAGES. Job hooks
-	// run there and can read them.
+	// can read them. With use_service_account_image_pull_secrets, none mount.
 	ImagePullSecretsReadableByJobs bool `toml:"image_pull_secrets_readable_by_jobs,omitempty" json:"image_pull_secrets_readable_by_jobs,omitempty"`
 	// A Go duration string such as 5m. The runner's toml decoder parses it into
 	// time.Duration, so no bespoke CRD type is needed.

@@ -92,7 +92,9 @@ service images to find their health check ports, and needs registry credentials
 for private ones. `image_pull_secrets_readable_by_jobs: true` mounts the
 `image_pull_secrets` and the runner host's Docker credentials into the helper
 container for that. Job hooks run in the same container and can read them, so
-only turn it on when jobs may see those credentials.
+only turn it on when jobs may see those credentials. It does not work with
+`use_service_account_image_pull_secrets`: gitlab-runner then mounts none of the
+pull secrets, and does not know the service account's ones.
 
 ## Related
 

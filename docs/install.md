@@ -120,6 +120,19 @@ whole schema in a `last-applied-configuration` annotation.
     its running jobs before removing it from GitLab, so a delete can take as long
     as the longest job. See [draining the runner manager](guides/draining.md).
 
+!!! warning "The default runner image moves to gitlab-runner v19.7.0"
+
+    Every runner without `runner_image` rolls its manager once onto the new
+    image. Two upstream changes come with it:
+
+    - The `alpine3.21` helper image flavor is no longer published, so a runner
+      with `helper_image_flavor: alpine3.21` and no `helper_image` gets
+      `ImagePullBackOff` on its next job. Switch to `alpine-latest` before
+      upgrading, or pin `runner_image` to `gitlab/gitlab-runner:alpine-v19.5.3`.
+    - A container with `proc_mount: Unmasked` now makes gitlab-runner set
+      `hostUsers: false` on the build pod, so those jobs need nodes with user
+      namespace support. See [rootless image builds](guides/rootless-builds.md).
+
 ## Kustomize
 
 From a checkout of the repo:

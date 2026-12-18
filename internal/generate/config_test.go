@@ -248,8 +248,8 @@ func TestConfig_UnsetBumpKeysDoNotRender(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 	for _, cfg := range []string{single, multi} {
-		for _, key := range []string{"host_users", "image_pull_secrets_readable_by_jobs"} {
-			if strings.Contains(cfg, key) {
+		for _, key := range []string{"host_users", "host_users_overwrite_allowed", "image_pull_secrets_readable_by_jobs"} {
+			if strings.Contains(cfg, key+" =") {
 				t.Errorf("unset %s rendered:\n%s", key, cfg)
 			}
 		}
