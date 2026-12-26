@@ -7,8 +7,8 @@ toolchain go1.27.5
 require (
 	github.com/BurntSushi/toml v1.6.0
 	github.com/go-logr/logr v1.4.4
-	github.com/onsi/ginkgo/v2 v2.40.1
-	github.com/onsi/gomega v1.47.3
+	github.com/onsi/ginkgo/v2 v2.40.2
+	github.com/onsi/gomega v1.47.4
 	gitlab.com/gitlab-org/api/client-go v1.46.0
 	k8s.io/api v0.37.4
 	k8s.io/apimachinery v0.37.4
